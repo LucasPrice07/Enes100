@@ -5,6 +5,8 @@ int obsty
 int obsmy
 int obsby
 int finalx
+int AorB
+int startx
 
 void DriveForward(int speed) {
 Leftmotor(int speed)
@@ -18,6 +20,7 @@ Void loop {
 
 If
 Enes100.gety () > Threshold Value {
+AorB=1
 // If starts in A
 While 
 Enes100.theta () > Threshold Value {
@@ -30,6 +33,7 @@ Turn Left
 }
 Else
 {
+AorB=2
 // If starts in B
 While
 Enes100.theta () > -(Threshold Value) {
@@ -61,4 +65,77 @@ Turn Right
 Move forward to obsby
 Turn Left
 Move forward to (obsrx+finalx)/2
-Turn 
+Turn Left
+Move forward to obsty
+Turn right
+Move forward to finalx
+}
+}
+Else
+{
+if AorB=1
+{
+Turn left
+Move forward to obsty
+Turn Right
+if
+Distance sensor reads high
+{
+move forward to (obsrx+obslx)/2
+turn right
+move forward to obsmy
+turn left
+move forward to (obsrx+finalx)/2
+turn left
+move forward to obsty
+turn right
+move forward to finalx
+}
+else
+{
+Turn right
+Move forward to obsmy
+Turn left
+Move forward to (startx+obslx)/2
+Turn right
+Move forward to obsby
+Turn left
+Move forward to (obslx+obsrx)/2
+Turn left
+Move forward to obsty
+Turn right
+Move forward to finalx
+}
+else
+{
+Turn right
+Move forward to obsby
+Turn left
+if
+Distance sensor reads high
+{
+move forward to (obsrx+obslx)/2
+turn left
+move forward to obsty
+turn right
+move forward to finalx
+}
+else
+{
+Turn left
+Move forward to obsmy
+Turn right
+Move forward to (startx+obslx)/2
+Turn left
+Move forward to obsby
+Turn right
+Move forward to (obslx+obsrx)/2
+Turn right
+Move forward to obsmy
+Turn left
+Move forward to (obsrx+finalx)/2
+Turn left
+Move forward to obsty
+Turn right
+Move forward to finalx
+}
