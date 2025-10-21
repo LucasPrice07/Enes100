@@ -1,0 +1,27 @@
+int speed
+
+void DriveForward(int speed) {
+Leftmotor(int speed)
+Rightmotor(int speed)
+}
+
+Void setup {
+}
+
+Void loop {
+
+If
+Enes100.gety () > Threshold Value {
+// If starts in A
+While 
+Enes100.theta () > Threshold Value {
+Turn Right
+}
+
+Else
+{
+// If starts in B
+While
+Enes100.theta () > -(Threshold Value) {
+Turn Right
+}
