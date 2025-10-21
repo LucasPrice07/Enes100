@@ -1,4 +1,10 @@
 int speed
+int obslx
+int obsrx
+int obsty
+int obsmy
+int obsby
+int finalx
 
 void DriveForward(int speed) {
 Leftmotor(int speed)
@@ -15,9 +21,13 @@ Enes100.gety () > Threshold Value {
 // If starts in A
 While 
 Enes100.theta () > Threshold Value {
-Turn Right
+Turn Left
 }
-
+Move forward to pedestal
+Complete Mission
+Move backward to obsmy
+Turn Left
+}
 Else
 {
 // If starts in B
@@ -25,3 +35,30 @@ While
 Enes100.theta () > -(Threshold Value) {
 Turn Right
 }
+Move forward to pedestal
+Complete Mission
+Move backward to obsmy
+Turn Right
+}
+If
+Ultrasonic Reads High {
+Move forward to obslx
+Turn left
+If
+Ultrasonic Reads Low {
+Turn Right
+Move forward to (obsrx+obslx)/2
+Turn Left
+Move forward to obsty
+Turn Right
+Move forward to finalx
+}
+Else
+{
+Turn Right
+move forward to (obsrx+obslx)/2
+Turn Right
+Move forward to obsby
+Turn Left
+Move forward to (obsrx+finalx)/2
+Turn 
